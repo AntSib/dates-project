@@ -1,0 +1,80 @@
+{% block calendar %}
+{% load static %}
+    <div class="col-lg-3 order-lg-1 g-brd-right--lg g-brd-gray-light-v4">
+        <div class="js-sticky-block g-pos-fix g-sticky-block--lg die-sticky" data-end-point="#stickyblock-end" data-start-point="#stickyblock-start">
+            <div class="g-mb-50">
+                <div id="datepicker">
+                    <div class="datepicker datepicker-inline">
+    
+                        <div class="datepicker-days" style>
+                            <table id="calendar" class="table-condensed">
+                                <thead>
+                                    <tr>
+                                        <th colspan="7" class="datepicker-title" style="display: table-cell;">
+                                            Календарь месяца
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th class="prev">
+                                            <a class="a-calendar" href="{% url 'previous_month_calendar_view' date=date %}">«</a>
+                                        </th> 
+                                            <th colspan="5">
+                                                {{ month_name }} {{ date.year }}
+                                            </th>
+                                        <th class="next">
+                                            <a class="a-calendar" href="{% url 'next_month_calendar_view' date=date %}">»</a>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        {% for day in week_days %}
+                                            <th class="dow">{{ day }}</th>
+                                        {% endfor %}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                            
+                                    {% for week in calendar %}
+                                        <tr>
+                                            {% for week_day in week %}
+                                                <td class="
+                                                    {% if week_day.year == date.year %}
+                                                        {% if week_day.month == date.month %}
+                                                            {% if week_day.day == date.day %}
+                                                                active
+                                                            {% endif %}
+                                                        {% endif %}
+                                                    {% endif %}
+                                                    {% if week_day.year == today.year %}
+                                                        {% if week_day.month == today.month %}
+                                                            {% if week_day.day == today.day %}
+                                                                today
+                                                            {% endif %}
+                                                        {% endif %}
+                                                    {% endif %}
+                                                    {% if year_month_day.1.0 != week_day.month %}old{% endif %} 
+                                                    {% if week_day.weekday == 5 or week_day.weekday == 6 %}highlighted{% endif %} 
+                                                    day">
+                                                    <a class="a-calendar" href="{% url 'events_view' date=week_day %}">
+                                                        {{ week_day.day }}
+                                                    </a>
+                                                </td>
+                                            {% endfor %}
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th colspan="7" class="today" style="display: table-cell;">
+                                            <a class="a-calendar" href="{% url 'events_view' date=today %}">Сегодня</a>
+                                        </th>
+                                    </tr>
+                                </tfoot>
+                            </table>                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock calendar %}
+

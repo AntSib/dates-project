@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+{% if 'persons' in request.path %}
+    {% include 'person-section.html' %}
+{% else %}
+    {% include 'event-section.html' %}
+{% endif %}
+
+<section class="container g-pt-40 g-pb-60">
+    <div class="row justify-content-center">
+        <div class="col-lg-12">
+            {% for key, values in keywords.items %}
+                {% if values|length > 0 %}
+                    <div class="row">
+                        <h3 class="h1 g-font-weight-300 text-uppercase">
+                            {{ key }}
+                        </h3>
+                    </div>
+                    <div class="row">
+                        <ul class="tags">
+                            {% for keyword in values %}
+                                <li>
+                                    {% if 'persons' in request.path %}
+                                        <a href="{% url 'persons_view' keyword_id=keyword.id %}" class="tag">
+                                            {{ keyword }}
+                                        </a>
+                                    {% else %}
+                                        <a href="{% url 'events_view' keyword_id=keyword.id %}" class="tag">
+                                            {{ keyword }}
+                                        </a>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <br>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

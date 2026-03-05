@@ -1,0 +1,36 @@
+on:
+  push:
+    - workflows: build-workflow 
+      filter:
+        branches:
+          - main
+
+workflows:
+  build-workflow:
+    tasks:
+    - name: build-task
+      env:
+          IMAGE_URI: dockerhub_account/hello-world
+      cubes:
+        - name: build_and_push
+          image: docker:24.0
+          script:
+            # Проверка версии docker
+            - docker version
+
+            # Логин в Yandex Container Registry через OAuth
+            - echo "$YC_OAUTH_TOKEN" | docker login \
+                --username oauth \
+                --password-stdin \
+                cr.yandex
+
+            # Формирование тегов
+            - IMAGE_TAG_SHORT=${CI_COMMIT_SHA:0:7}
+            - IMAGE_URI="cr.yandex/$YC_REGISTRY_ID/$YC_IMAGE_NAME"
+
+            # Сборка образа
+            - docker build -t $IMAGE_URI:latest -t $IMAGE_URI:$IMAGE_TAG_SHORT .
+
+            # Публикация
+            - docker push $IMAGE_URI:latest
+            - docker push $IMAGE_URI:$IMAGE_TAG_SHORT

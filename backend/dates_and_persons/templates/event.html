@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<section class="person-header-name g-bg-gray-light-v5 g-py-50">
+    <div class="container g-bg-cover__inner">
+        <header style="display: flex;">
+            <img class="img-fluid"
+                 style="float: left; max-width: 300px;"
+                 src="/media/{{ one_event.image }}"
+                 alt="{{ one_event.title }}"
+            >
+            <div style="position: relative; left: 20px;">
+                <h3 class="h5 g-font-weight-300 g-mb-5">{{ one_event.date }}</h3>
+                <h2 class="h1 g-font-weight-300 text-uppercase">{{ one_event.title }}</h2>
+            </div>
+        </header>
+    </div>
+</section>
+
+<section class="container g-pt-40 g-pb-60">
+    <div class="row">
+        <div class="col-3">
+            {% if one_event.street.id %}
+            <h6 class="g-font-weight-300 text-uppercase">
+                Улица
+            </h6>
+            <a href="{% url 'events_view' street_id=one_event.street.id %}">
+                {{ one_event.street }}
+            </a>
+            <hr>
+            {% endif %}
+            <h6 class="g-font-weight-300 text-uppercase">
+                Ключевые слова
+            </h6>
+            <ul class="tags">
+                {% for keyword in keywords %}
+                <li>
+                    <a href="{% url 'events_view' keyword_id=keyword.id %}" class="tag">
+                        {{ keyword }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="col-9">
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="g-mb-30">
+                        <p>
+                            {{ one_event.description_html|safe }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% include 'carousel.html' %}
+        </div>
+    </div>
+</section>
+
+{% endblock content %}

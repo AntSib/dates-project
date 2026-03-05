@@ -1,0 +1,29 @@
+{% block js_block %}
+    <script type="text/javascript">
+        // hide alert if there is no events
+        $("#close_alert_button").click(function() {
+            $("#alert_events_lack").hide();
+        });
+
+
+        $('.owl-carousel').owlCarousel({
+            loop:false,
+            margin:10,
+            nav:false,
+            // nav:true,
+            // navText: ["<span style='color: #7d2846;'><i class='fa-solid fa-chevron-left fa-2x'></i></span>", 
+            // "<span style='color: #7d2846;'><i class='fa-solid fa-chevron-right fa-2x'></i></span>"],
+            responsive:{
+                0:{
+                    items:1
+                },
+                600:{
+                    items:3
+                },
+                1000:{
+                    items:5
+                }
+            }
+        });
+    </script>
+{% endblock js_block %}

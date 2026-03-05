@@ -1,0 +1,46 @@
+{% block event_list %}
+{% load static %}
+
+    <div id="cards_landscape_wrap-2">
+        <div class="container">
+            <div class="input-wrapper">
+                    <form action="{% url 'get_date_events' %}" method="post" class="calendar-input">
+                        {% csrf_token %}
+                        <input name="search_date" type="date" value="{{ input_date }}" />
+                        <input type="submit" value="Поиск по дате"/>
+                    </form>
+                    <form action="{% url 'get_title_events' %}" method="post" class="name-input">
+                        {% csrf_token %}
+                        <input name="search_title" autocomplete="off" placeholder="Название события" type="text" value="{{ input_title }}" />
+                        <input type="submit" value="Поиск по названию"/>
+                    </form>
+            </div>
+
+            <div class="row">
+            {% for event in page_obj %}
+                <div class="col-xs-12 col-sm-6 col-md-3 col-lg-6">
+                    <a href="{% url 'event_view' id=event.id %}">
+                        <div class="card-flyer">
+                            <div class="text-box">
+                                <div class="image-box">
+                                    <img class="card-img-top" src="/media/{{ event.image }}" alt="{{ event.title }}">
+                                </div>
+                                <div class="text-container">
+                                    <p>{{ event.date }}</p>
+                                    <h6>{{ event.title}}</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% if forloop.counter|divisibleby:"2"  %}
+            </div>
+            <br>
+            <div class="row">
+            {% endif %}
+            {% endfor %}
+            </div>
+        </div>
+    </div>
+
+{% endblock event_list %}

@@ -1,0 +1,9 @@
+.owl-carousel .active a {
+  color: #7f2947 !important;
+}
+
+.owl-carousel img {
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+}

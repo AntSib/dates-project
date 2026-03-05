@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<!-- Blog Single Item Banner -->
+
+<section class="person-header-name g-bg-gray-light-v5 g-py-50">
+    <div class="container g-bg-cover__inner">
+        <header>
+            <div class="row">
+                <div class="col-sm-2">
+                    <img class="img-fluid"
+                         src="/media/{{ one_person.image }}"
+                         alt="{{ one_person.last_name }} {{ one_person.first_name }} {{ one_person.middle_name }}"
+                    >
+                </div>
+                <div class="col-sm-10">
+                    <h3 class="h5 g-font-weight-300 g-mb-5">{{one_person.birth_date|date:"Y"}} –
+                        {{one_person.death_date|date:"Y"}}</h3>
+                    <h2 class="h1 g-font-weight-300 text-uppercase">{{one_person.last_name}} {{one_person.first_name}}
+                        {{ one_person.middle_name }}</h2>
+                    {{ one_person.description_html|safe }}
+                </div>
+            </div>
+        </header>
+    </div>
+</section>
+
+<!-- End Blog Single Item Banner -->
+
+
+<!-- Blog Single Item Info -->
+<section class="container g-pt-40 g-pb-60">
+    <div class="row">
+        <div class="col-3">
+            <h6 class="g-font-weight-300 text-uppercase">
+                Улица
+            </h6>
+                {% for street in streets %}
+                <li>
+                    <a href="{% url 'persons_view' street_id=street.id %}">
+                        {{ street }}
+                    </a>
+                </li>
+                {% endfor %}
+            <hr>
+            <h6 class="g-font-weight-300 text-uppercase">
+                Род деятельности
+            </h6>
+            <ul class="tags">
+                {% for profession in professions %}
+                <li>
+                    <a href="{% url 'persons_view' profession_id=profession.id %}">
+                        {{ profession }}
+                    </a>
+                </li>
+                <br>
+                {% endfor %}
+            </ul>
+            <hr>
+            <h6 class="g-font-weight-300 text-uppercase">
+                Ключевые слова
+            </h6>
+            <ul class="tags">
+                {% for keyword in keywords %}
+                <li>
+                    <a href="{% url 'persons_view' keyword_id=keyword.id %}" class="tag">
+                        {{ keyword }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="col-9">
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="g-mb-30">
+                        <p>
+                            {{ one_person.article_html|safe }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% include 'carousel.html' %}
+        </div>
+    </div>
+</section>
+<!-- End Blog Single Item Info -->
+
+{% endblock content %}

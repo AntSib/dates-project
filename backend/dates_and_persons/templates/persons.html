@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+{% include 'person-section.html' %}
+
+
+<section class="g-py-30" style="padding-bottom: 0 !important">
+    <div class="container-fluid text-center">
+        <div class="row">
+            <div class="col"> <!-- Блок для полезного контента --> </div>
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12">
+                <div id="alphabet">
+                    <ul class="nav nav-pills justify-content-center">
+                        {% for char in alphabet %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'persons_view' letter=char %}">
+                                    {{ char }}
+                                </a>
+                            </li>
+                        {% endfor %}
+  
+                </div>  <!-- alphabet -->
+                <div class="input-wrapper">
+                    <form action="{% url 'get_name_persons' %}" method="post" class="name-input person-name-input">
+                        {% csrf_token %}
+                        <input class="person-name-input-text" name="search_name" autocomplete="off" placeholder="ФИО" type="text" value="{{ input_name }}" />
+                        <input type="submit" value="Поиск по ФИО"/>
+                    </form>
+                </div>
+
+            </div> <!-- .col-12 col-sm-12 col-md-8 col-lg-8 -->
+        </div>
+    </div>
+</section>
+
+
+<div class="container g-pt-30 g-pb-30" style="padding-top: 0 !important">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            {% include 'persons-list.html' %}
+        </div>
+    </div>
+</div>
+
+<nav aria-label="Page Navigation" class="text-center g-pb-30" id="stickyblock-end">
+    {% if page_obj.has_other_pages %}
+        <ul class="list-inline">
+            
+            {% if page_obj.has_previous %}
+                <li class="list-inline-item">
+                    <a class="u-pagination-v1__item u-pagination-v1-4 g-rounded-50 g-pa-7-14" href="?page={{ page_obj.previous_page_number }}">
+                        <span aria-hidden="true">
+                            <i class="fa fa-angle-left g-ml-5"></i> Предыдущая страница
+                        </span>
+                    </a>
+                </li>
+            {% else %}
+                <li class="disabled list-inline-item">
+                    <span>&laquo;</span>
+                </li>
+            {% endif %}
+
+            {% for i in page_obj.paginator.page_range %}
+                {% if page_obj.number == i %}
+                    <li class="list-inline-item active">
+                        <a class="u-pagination-v1__item u-pagination-v1-4 u-pagination-v1-4--active g-rounded-50 g-pa-7-14">
+                            {{ i }} <span class="sr-only">(current)</span>
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="list-inline-item">
+                        <a class="u-pagination-v1__item u-pagination-v1-4 g-rounded-50 g-pa-7-14" href="?page={{ i }}">{{ i }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+            
+            {% if page_obj.has_next %}
+                <li class="list-inline-item">
+                    <a class="u-pagination-v1__item u-pagination-v1-4 g-rounded-50 g-pa-7-14" href="?page={{ page_obj.next_page_number }}">
+                        <span aria-hidden="true">
+                            Следующая страница<i class="fa fa-angle-right g-ml-5"></i>
+                        </span>
+                    </a>
+                </li>
+            {% else %}
+                <li class="disabled list-inline-item">
+                    <span>&raquo;</span>
+                </li>
+            {% endif %}
+        </ul>
+    {% endif %}
+</nav>
+
+{% endblock content %}

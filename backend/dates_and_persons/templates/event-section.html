@@ -1,0 +1,32 @@
+{% block section %}
+    {% load static %}
+    <section class="g-bg-map g-py-100">
+        <div class="container text-center">
+            <h1 class="h1 header-block-title">День в истории Петроградской стороны</h1>
+        </div>
+    </section>
+
+    <section class="person-header-name g-py-10">
+        <div class="container g-bg-cover__inner text-center">
+            <div class="row">
+                <div class="col h3 
+                    {% if '/events/keyword' in request.path %}
+                        g-font-weight-500
+                    {% else %}
+                        g-font-weight-100
+                    {% endif %}
+                ">
+                    <a href="{% url 'events_keywords_view' %}">Ключевые слова</a>
+                </div>
+                <div class="col h3 
+                    {% if '/events/street' in request.path %}
+                        g-font-weight-500
+                    {% else %}
+                        g-font-weight-100
+                    {% endif %}">
+                    <a href="{% url 'events_streets_view' %}">Улицы</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock section %}

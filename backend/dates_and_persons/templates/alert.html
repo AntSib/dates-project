@@ -1,0 +1,11 @@
+{% block alert %}
+{% load static %}
+    <div id="alert_events_lack" class="alert alert-info alert-dismissible fade show" role="alert">
+        <button id="close_alert_button" type="button" class="close" data-dismiss="alert" aria-label="Закрыть">
+            <span aria-hidden="true">×</span>
+        </button>
+        <p class="lead">
+            К сожалению, в нашем календаре пока нет событий за указaнный период.
+        </p>
+    </div>
+{% endblock alert %}

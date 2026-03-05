@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+{% if 'persons' in request.path %}
+    {% include 'person-section.html' %}
+{% else %}
+    {% include 'event-section.html' %}
+{% endif %}
+
+<section class="container g-pt-40 g-pb-60">
+    <div class="row justify-content-center">
+        <div class="col-lg-12">
+            {% for key, values in professions.items %}
+                {% if values|length > 0 %}
+                    <div class="row">
+                        <h3 class="h1 g-font-weight-300 text-uppercase">
+                            {{ key }}
+                        </h3>
+                    </div>
+                    <div class="row">
+                        <ul class="tags">
+                            {% for profession in values %}
+                                <li>
+                                    <a href="{% url 'persons_view' profession_id=profession.id %}">
+                                        {{ profession }}
+                                    </a>
+                                </li>
+                                <br>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <br>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock content %}
